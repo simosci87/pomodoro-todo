@@ -1,17 +1,17 @@
-/* Timer da cucina: fondo chiaro, un quadrante che si svuota e un colore per fase.
+/* Timer da cucina: fondo rosa, un quadrante che si svuota e un colore per fase.
    --left (tempo rimasto, in %) arriva da app.js. */
 :root {
   --ink: #14181f;
-  --bg: #f1f3f6;
-  --soft: #d5dbe4;
-  --line: #dde2e9;
-  --edge: #838d9b;
-  --muted: #56606e;
+  --bg: #ffd6e4;
+  --soft: #f2b3c9;
+  --line: #f3dbe4;
+  --edge: #8f6676;
+  --muted: #6b4957;
   --round: ui-rounded, "SF Pro Rounded", "Avenir Next", "Nunito", system-ui, sans-serif;
 }
 
 /* --acc: colore della fase, --on: testo sopra quel colore */
-body { --acc: #f28c28; --on: var(--ink); }
+body { --acc: #d81b66; --on: #fff; }
 [data-phase="plan"] { --acc: #2f6fed; --on: #fff; }
 [data-phase="focus"] { --acc: #d93420; --on: #fff; }
 [data-phase="break"], [data-phase="close"] { --acc: #0e7d5b; --on: #fff; }
@@ -63,7 +63,7 @@ p { margin: 0 0 16px; max-width: 60ch; }
   background:
     radial-gradient(closest-side, #fff 81.6%, transparent 82%),
     conic-gradient(var(--acc) var(--left, 100%), var(--soft) 0);
-  box-shadow: 0 0 0 12px #fff, 0 14px 40px rgb(20 24 31 / .12);
+  box-shadow: 0 0 0 12px #fff, 0 14px 40px rgb(120 20 60 / .14);
   font-size: calc(var(--d) * .235);
   font-weight: 700;
   line-height: 1;
