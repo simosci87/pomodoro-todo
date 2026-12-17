@@ -152,6 +152,7 @@ function homeView() {
     <div class="split">
       <section>
         <h1>Prima pianifica, poi lavora.</h1>
+        <p class="clock" style="--left:100%" aria-hidden="true">${String(s.plan).padStart(2, '0')}:00</p>
         <p>${s.plan} minuti per scrivere i todo, poi ${plural(s.total)} da ${s.focus} minuti con una pausa di riflessione dopo ognuno.</p>
         <button type="button" class="main" data-action="plan">Inizia la pianificazione</button>
       </section>
@@ -274,15 +275,15 @@ const VIEWS = { home: homeView, plan: planView, focus: focusView, break: reflect
 /* Blocchi della sessione in ordine: pianificazione, focus, pausa, focus... */
 function renderStrip() {
   const s = state.session?.settings ?? state.settings;
-  const parts = [['plan', s.plan]];
+  const parts = ['plan'];
   for (let n = 1; n <= s.total; n++) {
-    parts.push(['focus', s.focus]);
-    if (n < s.total) parts.push(['break', isLong(s, n) ? s.long : s.short]);
+    parts.push('focus');
+    if (n < s.total) parts.push('break');
   }
   const completed = state.session?.completed ?? 0;
   const now = { home: -1, plan: 0, focus: completed * 2 + 1, break: completed * 2, close: parts.length, done: parts.length }[state.phase];
-  $('#strip').innerHTML = parts.map(([kind, min], i) =>
-    `<span class="${kind}" style="--min:${min};--p:${i < now ? 100 : 0}%"${i === now ? ' id="now"' : ''}></span>`).join('');
+  $('#strip').innerHTML = parts.map((kind, i) =>
+    `<span class="${kind}" style="--p:${i < now ? 100 : 0}%"${i === now ? ' id="now"' : ''}></span>`).join('');
 }
 
 function render(keepDraft = true) {
@@ -312,6 +313,7 @@ function updateClock() {
   const name = { plan: 'Pianificazione', focus: 'Focus', break: 'Riflessione' }[state.phase];
   el.textContent = text;
   document.title = left ? `${text} ${name}` : `Tempo scaduto: ${name}`;
+  document.body.style.setProperty('--left', `${(left / state.timer.total) * 100}%`);
   $('#now')?.style.setProperty('--p', `${100 - (left / state.timer.total) * 100}%`);
   if (!left) {
     const hint = state.phase === 'plan'
