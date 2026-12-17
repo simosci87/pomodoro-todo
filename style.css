@@ -1,6 +1,7 @@
-/* I colori seguono la pianta: fiore giallo (pianifico), frutto rosso (lavoro), foglia verde (rifletto). */
+/* Arancio di base; nelle fasi i colori seguono la pianta: fiore giallo (pianifico), frutto rosso (lavoro), foglia verde (rifletto). */
 :root {
   --ink: #26190f;
+  --base: #f28c28;
   --flower: #f5c83a;
   --fruit: #c5301d;
   --leaf: #1d6642;
@@ -14,7 +15,6 @@
 [hidden] { display: none !important; }
 
 body {
-  --bg: #eef1ea;
   --fg: var(--ink);
   margin: 0 auto;
   min-height: 100vh;
@@ -23,7 +23,7 @@ body {
   color: var(--fg);
   font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-html { background: #eef1ea; transition: background-color .5s; }
+html { background: var(--base); transition: background-color .5s; }
 html:has([data-phase="plan"]) { background: var(--flower); }
 html:has([data-phase="focus"]) { background: var(--fruit); }
 html:has([data-phase="break"]), html:has([data-phase="close"]) { background: var(--leaf); }
